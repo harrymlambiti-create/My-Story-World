@@ -1,0 +1,5 @@
+{
+  "name": "AI StoryWorld",
+  "description": "A magical platform where parents can create personalized, illustrated, and narrated stories for their children.",
+  "requestFramePermissions": ["microphone"]
+}
