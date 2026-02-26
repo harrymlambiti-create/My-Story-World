@@ -27,13 +27,16 @@ COPY --from=build /app/dist ./dist
 
 # Copy server files
 COPY server.ts .
-COPY storyworld.db .
 
 # Expose the port the app runs on
 EXPOSE 3000
 
 # Set production environment
 ENV NODE_ENV=production
+
+# The DATABASE_URL will be injected by the hosting environment (e.g., Coolify)
+ARG DATABASE_URL
+ENV DATABASE_URL=$DATABASE_URL
 
 # Start the server
 CMD ["node", "server.ts"]
